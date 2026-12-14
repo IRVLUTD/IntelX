@@ -148,7 +148,7 @@
     { t: 'Shows, Seasons, Episodes', r: [840, 30, 740, 900], c: 'A show walks outward through 10 seasons. At each season, 157 goals on a 2.5 m ring are replayed as episodes from the frozen state.' },
     { t: 'Training Pairs', r: [1540, 30, 900, 900], c: 'Every season becomes one pair: the occupancy image I<sub>t</sub> and the field H<sub>t</sub> of coverage gain Δρ that its episodes actually measured.' },
     { t: 'The Predictor', r: [2470, 20, 1545, 920], c: 'A U-Net with a ResNet-34 encoder regresses Ĥ<sub>t</sub> ∈ [0, 1]<sup>W×W</sup> from I<sub>t</sub>, trained against H<sub>t</sub> with a weighted MSE.' },
-    { t: 'Local Planner', r: [30, 960, 700, 705], c: 'When one angular component survives, its intensity-weighted centroid is the goal, g<sub>t</sub> = μ(Ĥ<sub>t</sub>), reached in a straight line.' },
+    { t: 'Local Planner', r: [30, 960, 700, 705], c: 'When one angular component survives, its intensity-weighted centroid is the goal, g<sub>t</sub> = μ(Ĥ<sub>t</sub>), reached by A*.' },
     { t: 'Junction Verification', r: [690, 960, 2160, 705], c: 'More than one component proposes a junction. It registers only if at least 5 of 11 poses see it, and the robot then commits to the weakest branch.' },
     { t: 'Global Planner', r: [2850, 960, 1170, 705], c: 'Junction nodes keep their branches. New frontiers claim the branch that reaches them most cheaply, and when the window offers nothing the robot heads for the nearest active branch or frontier by A* distance.' }
   ];
