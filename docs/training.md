@@ -19,7 +19,8 @@ area each goal would gain, and writes the result under `INTELX_DATASET_ROOT`.
 `intelx.data.driver` does one map at a time and is what the controller drives.
 `<CHUNKING_SCRIPT>` packs the collected shows into `train_chunks/`. `train`
 reads those chunks, at batch size 32 for up to 300 epochs, keeps the checkpoint with the best validation R², and writes each
-run, with the settings it used, to `weights/runs/<name>`. `evaluate` loads a
+run, with the settings it used, to `weights/runs/<name>`. The released
+checkpoint was trained at learning rate 10⁻³ and stopped after 32 epochs. `evaluate` loads a
 checkpoint and writes prediction overlays and inference timings to
 `results/evaluation_large`.
 
