@@ -90,7 +90,7 @@ against.
 </tr>
 </table>
 
-<sub>From the paper: the larger held-out maps are Medium Office 6 and Large Office 7 (Table 3), and the speed is Table 2's.</sub>
+<sub>From the paper: the path gain is over the held-out and out-of-distribution maps, and the speed is Table 2's.</sub>
 
 <br>
 
