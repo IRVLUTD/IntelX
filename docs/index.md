@@ -36,13 +36,13 @@ The self-test runs the benchmark's own helpers, from spawn sampling and the cove
 ## What the Paper Found
 
 <div class="ix-stats">
-<div><span class="ix-stat">&gt;20<small>%</small></span><span>Shorter Path to 99% Coverage Than Every Baseline That Finishes the Larger Maps</span></div>
+<div><span class="ix-stat"><small>up to </small>20<small>%</small></span><span>Shorter Path to 99% Coverage Than the Closest Baselines</span></div>
 <div><span class="ix-stat">8.1<small> ms</small></span><span>Per 20 m Coverage-Gain Field, About 120 FPS</span></div>
 <div><span class="ix-stat">10<sup>6</sup></span><span>Training Samples, Each Labelled by a Simulation Oracle</span></div>
 <div><span class="ix-stat">8</span><span>Baselines in One Simulator, Run From the Same Spawns</span></div>
 </div>
 
-<p class="ix-note">From the paper: the larger held-out maps are Medium Office 6 and Large Office 7 (Table 3), and the speed is Table 2's.</p>
+<p class="ix-note">From the paper: the path gain is over the held-out and out-of-distribution maps, and the speed is Table 2's.</p>
 
 <figure class="ix-figure"><img src="assets/results-large-office7.gif" width="907" height="1062" loading="lazy" alt="All nine methods exploring KTH Large Office 7 from the same spawn, replayed side by side and synchronized by distance travelled, with their coverage curves below. IntelX reaches 99% coverage at 1,687 m; IG-Hector, UPEN, MapEx and Cost-Utility reach it later, and Random Frontier, Nearest Frontier, Geometric IG and Frontier (AutoX) stop short."><figcaption>All nine methods on KTH Large Office 7 from the same spawn, synchronized by distance travelled. The <a href="https://irvlutd.github.io/IntelX/#results">project page</a> replays the other maps too.</figcaption></figure>
 

@@ -83,10 +83,10 @@ against.
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers/p99-dark.svg"><img src="docs/assets/numbers/p99.svg" height="48" alt=">20%"></picture><br>Shorter Path to 99% Coverage Than Every Baseline That Finishes the Larger Maps</td>
-<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers/speed-dark.svg"><img src="docs/assets/numbers/speed.svg" height="48" alt="8.1 ms"></picture><br>Per 20 m Coverage-Gain Field, About 120 FPS</td>
-<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers/samples-dark.svg"><img src="docs/assets/numbers/samples.svg" height="48" alt="10⁶"></picture><br>Training Samples, Each Labelled by a Simulation Oracle</td>
-<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers/baselines-dark.svg"><img src="docs/assets/numbers/baselines.svg" height="48" alt="8"></picture><br>Baselines in One Simulator, Run From the Same Spawns</td>
+<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers/p99-dark.svg"><img src="docs/assets/numbers/p99.svg" height="52" alt="up to 20%"></picture><br>Shorter Path to 99% Coverage Than the Closest Baselines</td>
+<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers/speed-dark.svg"><img src="docs/assets/numbers/speed.svg" height="52" alt="8.1 ms"></picture><br>Per 20 m Coverage-Gain Field, About 120 FPS</td>
+<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers/samples-dark.svg"><img src="docs/assets/numbers/samples.svg" height="52" alt="10⁶"></picture><br>Training Samples, Each Labelled by a Simulation Oracle</td>
+<td align="center" valign="top" width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers/baselines-dark.svg"><img src="docs/assets/numbers/baselines.svg" height="52" alt="8"></picture><br>Baselines in One Simulator, Run From the Same Spawns</td>
 </tr>
 </table>
 
