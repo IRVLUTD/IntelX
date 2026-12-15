@@ -85,13 +85,15 @@ class TrainingConfig:
         learning_rate = 1e-3
         early_stopping_patience = 5
     else:
-        # Full training settings, as reported: batch 32, up to 300 epochs,
-        # keeping the checkpoint with the best validation R2.
+        # Full training settings, as the paper reports and as the released
+        # checkpoint was trained: batch 32, learning rate 1e-3, 32 epochs,
+        # keeping the checkpoint with the best validation R2. Early stopping
+        # is off (its patience is the whole run).
         train_batch_size = 32
         val_batch_size = 32
-        num_epochs = 300
-        learning_rate = 1e-4
-        early_stopping_patience = 20
+        num_epochs = 32
+        learning_rate = 1e-3
+        early_stopping_patience = 32
 
     # Optimizer
     optimizer_type = 'AdamW'

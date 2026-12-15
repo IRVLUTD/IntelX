@@ -88,11 +88,6 @@ class ExplorationConfig:
     LOCAL_CENTROID_WEIGHT_POWER = 1.0
     # -----------------------------------------------------------------------
 
-    # True restores the behaviour the submitted results were produced with,
-    # here A* refusing to plan from a robot one pixel inside a wall
-    # (intelx.common.START_SNAP_PX). The benchmark has the same switch.
-    SUBMITTED_BEHAVIOUR = False
-
     # The three maps this release ships:
     #   test/small_office3.pgm
     #   ood/aws_maps/hospital.pgm

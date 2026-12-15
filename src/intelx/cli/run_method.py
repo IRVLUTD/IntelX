@@ -89,8 +89,6 @@ def main(argv=None):
     sweep._pin_config(config)
     for k, v in _parse_set(args.set).items():
         setattr(config, k, v)
-    from intelx.common import apply_submitted_behaviour
-    apply_submitted_behaviour(config)
 
     mp = map_path(args.map)
     if not os.path.exists(mp):

@@ -22,12 +22,6 @@ again. A frontier that survives the robot standing on it borders cells no scan
 can reach, and returning to it forever is what made a nearest-first robot
 circle without gaining coverage.
 
-SUBMITTED_BEHAVIOUR = True in the config restores the rules the submitted
-results were produced with: L counted as the number of waypoints in the
-post-processed A* path, Cost-Utility as explore_lite's POTENTIAL*L - GAIN*size,
-Geometric IG as (unobserved cells in a disk) / L, and a pass with every
-frontier beyond the local window ending the run when it found no goal.
-
 USE (in the sweep, per mode):
     from intelx.baselines.simple import NearestFrontierMixin
     from intelx.baselines.frontier import UpdatedGoalBasedAutonomousExplorer as Base
@@ -164,19 +158,6 @@ def raycast_gain(occ, explored_map, xy, max_r_px, n_beams=720):
     return int(np.unique(yc[keep] * W + xc[keep]).size)
 
 
-def geometric_ig(frontier, explored_map, sensor_px):
-    """Geometric information gain proxy (NO prediction): number of currently
-    UNEXPLORED cells within one sensor radius of the frontier. This is the fair
-    'information gain without a learned predictor' signal."""
-    H, W = explored_map.shape
-    fx, fy = int(frontier['x']), int(frontier['y'])
-    r = int(sensor_px)
-    y0, y1 = max(0, fy - r), min(H, fy + r + 1)
-    x0, x1 = max(0, fx - r), min(W, fx + r + 1)
-    patch = explored_map[y0:y1, x0:x1]
-    yy, xx = np.mgrid[y0:y1, x0:x1]
-    disk = (yy - fy) ** 2 + (xx - fx) ** 2 <= r * r
-    return int(np.count_nonzero(disk & (~patch)))
 
 
 def free_cell_candidates(occ, xy, max_r_px=DEFAULT_SNAP_PX, max_n=32, min_clear_px=3):
@@ -238,18 +219,6 @@ def select_nearest(frontiers, robot_px, cost):
     return best, best_c
 
 
-def select_cost_utility(frontiers, robot_px, cost, potential_scale, gain_scale, res):
-    """explore_lite score = POTENTIAL*travel_m - GAIN*frontier_size ; minimise.
-    The submitted Cost-utility rule (SUBMITTED_BEHAVIOUR)."""
-    best, best_s, best_c = None, np.inf, np.inf
-    for f in frontiers:
-        c = cost(robot_px, (f['x'], f['y']))
-        if not np.isfinite(c):
-            continue
-        s = potential_scale * (c * res) - gain_scale * f['size']
-        if s < best_s:
-            best_s, best, best_c = s, f, c
-    return best, best_c
 
 
 def select_random(frontiers, robot_px, cost, rng, top_n):
@@ -289,18 +258,6 @@ def select_gain_minus_cost(frontiers, robot_px, cost, gain, alpha, res):
     return best, best_c
 
 
-def select_geometric_ig(frontiers, robot_px, cost, ig):
-    """Maximise geometric_ig / travel_cost (distance-normalised info gain).
-    The submitted Geometric IG rule (SUBMITTED_BEHAVIOUR)."""
-    best, best_u, best_c = None, -np.inf, np.inf
-    for f in frontiers:
-        c = cost(robot_px, (f['x'], f['y']))
-        if not np.isfinite(c) or c <= 0:
-            continue
-        u = ig(f) / c
-        if u > best_u:
-            best_u, best, best_c = u, f, c
-    return best, best_c
 
 
 # ---------------------------------------------------------------------------
@@ -321,14 +278,9 @@ class _FrontierSweepBase:
     #: consecutive passes with no usable goal before the run is called exhausted
     MAX_NO_GOAL_PASSES = 5
 
-    def _submitted(self):
-        return bool(getattr(getattr(self, 'config', None), 'SUBMITTED_BEHAVIOUR', False))
-
     def _cost_fn(self):
         """robot_px, target_xy -> path cost in PIXELS (A* length if available,
-        else Euclidean), memoised for this pass. Under SUBMITTED_BEHAVIOUR the
-        cost is the number of waypoints in the post-processed path, which is
-        what the submitted results used.
+        else Euclidean), memoised for this pass.
 
         The original recomputed a full-map A* for every call, and select_random
         called it three times per candidate. On a 4399 px map an A* run costs
@@ -336,7 +288,6 @@ class _FrontierSweepBase:
         """
         occ = self.simulator.occ
         cache = {}
-        submitted = self._submitted()
 
         def cost(robot_px, target_xy):
             key = (int(target_xy[0]), int(target_xy[1]))
@@ -348,12 +299,8 @@ class _FrontierSweepBase:
                     v = np.inf
                 else:
                     start = (int(robot_px[0]), int(robot_px[1]))
-                    if submitted:
-                        p = _ASTAR(occ, start, key)
-                        v = len(p) if p else np.inf
-                    else:
-                        p = _ASTAR(occ, start, key, skip_postprocess=True)
-                        v = path_length_px(p) if p else np.inf
+                    p = _ASTAR(occ, start, key, skip_postprocess=True)
+                    v = path_length_px(p) if p else np.inf
             else:
                 v = hypot(key[0] - robot_px[0], key[1] - robot_px[1])
             cache[key] = v
@@ -449,14 +396,14 @@ class _FrontierSweepBase:
                 # consumed on a nav pass. It used to run on every loop iteration,
                 # i.e. ~50 times a second whether or not anyone asked for a goal.
                 if nav:
-                    if (not self._submitted() and last_goal_world is not None
+                    if (last_goal_world is not None
                             and hypot(curr_px[0] - last_goal_world[0],
                                       curr_px[1] - last_goal_world[1]) <= visit_px):
                         visited.append(last_goal_world)
                     cells = extract_frontier_cells(self.simulator.occ,
                                                    self.simulator.explored)
                     frontiers = cluster_frontiers(cells, min_size)
-                    if visited and not self._submitted():
+                    if visited:
                         frontiers = [f for f in frontiers
                                      if not any(hypot(f['x'] - v[0], f['y'] - v[1]) < visit_px
                                                 for v in visited)]
@@ -473,13 +420,8 @@ class _FrontierSweepBase:
                                                     f['y'] - curr_px[1])
                     cands = [f for f in valid if f['dist_euclidean'] <= local_win_px]
                     if not cands:
-                        # BASELINE_GLOBAL is also what tells the simulator the
-                        # run is over. Under the submitted behaviour a pass with
-                        # every frontier beyond the local window therefore ended
-                        # the run whenever it found no goal; otherwise the mode
-                        # says so only once exploration really is exhausted.
-                        if self._submitted():
-                            mode = "BASELINE_GLOBAL"
+                        # Nothing inside the window: take every frontier. The
+                        # run ends only once exploration really is exhausted.
                         cands = valid
 
                     # Repair each candidate BEFORE scoring. A centroid in a wall
@@ -536,7 +478,7 @@ class _FrontierSweepBase:
                         chosen_goal_px = best['goal_px']
                         last_goal_world = (best['x'], best['y'])
                         n_no_goal = 0
-                    elif not frontiers and not self._submitted():
+                    elif not frontiers:
                         mode = "BASELINE_GLOBAL"
                         print(f"SWEEP BASELINE [{self.BASELINE_MODE}]: no frontier "
                               f"left -> exploration exhausted")
@@ -614,11 +556,6 @@ class CostUtilityFrontierMixin(_GainMixin, _FrontierSweepBase):
     BASELINE_MODE = "cost_utility"
     def _select_frontier(self, frontiers, robot_px, cost):
         res = self.config.sim.get('RESOLUTION', 0.05)
-        if self._submitted():
-            return select_cost_utility(
-                frontiers, robot_px, cost,
-                float(getattr(self.config, 'POTENTIAL_SCALE', 3.0)),
-                float(getattr(self.config, 'GAIN_SCALE', 1.0)), res)
         return select_gain_discounted(
             frontiers, robot_px, cost, self._gain_fn(),
             float(getattr(self.config, 'COST_UTILITY_LAMBDA', DEFAULT_LAMBDA_PER_M)), res)
@@ -636,10 +573,6 @@ class GeometricIGFrontierMixin(_GainMixin, _FrontierSweepBase):
     BASELINE_MODE = "geom_ig"
     def _select_frontier(self, frontiers, robot_px, cost):
         res = self.config.sim.get('RESOLUTION', 0.05)
-        if self._submitted():
-            sensor_px = float(getattr(self.config, 'LASER_SCAN_R', 10)) / res
-            ig = lambda f: geometric_ig(f, self.simulator.explored, sensor_px)
-            return select_geometric_ig(frontiers, robot_px, cost, ig)
         return select_gain_minus_cost(
             frontiers, robot_px, cost, self._gain_fn(),
             float(getattr(self.config, 'GEOM_IG_ALPHA', DEFAULT_ALPHA_M2_PER_M)), res)
@@ -685,9 +618,10 @@ def _selftest():
     cost = lambda r, t: abs(t[0] - r[0])
     b, _ = select_nearest(fs, (0, 0), cost)
     assert b['x'] == 10.0
-    b, _ = select_cost_utility(fs, (0, 0), cost, 3.0, 1.0, 0.05)
+    gain = lambda f: f['size'] * 400.0          # unobserved cells
+    b, _ = select_gain_discounted(fs, (0, 0), cost, gain, 0.2, 0.05)
     assert b['x'] == 40.0, "big frontier must beat a near tiny one"
-    b, _ = select_geometric_ig(fs, (0, 0), cost, lambda f: f['size'])
+    b, _ = select_gain_minus_cost(fs, (0, 0), cost, gain, 1.0, 0.05)
     assert b['x'] == 40.0
     print("   nearest -> x=10, cost_utility -> x=40, geom_ig -> x=40  OK")
 
@@ -695,8 +629,8 @@ def _selftest():
     # now turns into a retry-then-exhaust instead of an infinite hang
     inf_cost = lambda r, t: np.inf
     for fn in (select_nearest,
-               lambda f, r, c: select_cost_utility(f, r, c, 3.0, 1.0, 0.05),
-               lambda f, r, c: select_geometric_ig(f, r, c, lambda x: 1.0),
+               lambda f, r, c: select_gain_discounted(f, r, c, lambda x: 1.0, 0.2, 0.05),
+               lambda f, r, c: select_gain_minus_cost(f, r, c, lambda x: 1.0, 1.0, 0.05),
                lambda f, r, c: select_random(f, r, c, np.random.default_rng(0), 5)):
         b, _ = fn(fs, (0, 0), inf_cost)
         assert b is None, fn

@@ -160,7 +160,7 @@ spawns.
 | `mapex` `upen` `hectoraug` | MapEx, UPEN, IG-Hector | need [MapEx](https://github.com/castacks/MapEx), linked at `third_party/MapEx`, and its [service](services/README.md) |
 
 <sub>[The Benchmark](https://irvlutd.github.io/IntelX/docs/benchmark/) has each method's goal rule, the
-paired protocol, `SUBMITTED_BEHAVIOUR` and the two sensing regimes.</sub>
+paired protocol and the two sensing regimes.</sub>
 
 ## Repository Layout
 

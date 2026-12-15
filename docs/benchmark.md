@@ -38,14 +38,13 @@ it has already reached is not chosen again (`VISITED_FRONTIER_M`).
 | `geom_ig` | max gain − αL, gain in m², α = 1 m² per metre (`GEOM_IG_ALPHA`) | Stachniss et al. 2005 |
 | `frontier` | min 3L − size within 10 m, over every frontier when none is that close | AutoX |
 
-`SUBMITTED_BEHAVIOUR` in `PIN_CONFIG` restores the behaviour the submitted
-results were produced with. L there counts the waypoints of the post-processed
-A* path rather than measuring its length, Cost-Utility is explore_lite's
-3L − size and Geometric IG is the unobserved cells in a disk divided by L,
-reached frontiers stay candidates, a pass with no frontier inside the window
-ends the run when it finds no goal, and A* refuses to plan from a robot that
-has slipped one pixel onto a wall. Every run
-records the value it ran with in `results_meta.json`.
+Every method reaches its goals by A* at 1 m clearance on the simulator's map,
+and a run ends at 99% coverage, when no reachable frontier is left, or on a
+stall guard. The defaults follow the paper's protocol: 20 runs on each
+held-out floor plan (`RUNS_PER_MAP`) and 10 on each out-of-distribution map
+(`OOD_RUNS_PER_MAP`). Each row of `results.csv` has the area covered per metre
+and per second (`area_per_metre`, `area_per_second`), and every run records
+the settings it ran with in `results_meta.json`.
 
 Each run is recorded as a video in the live view (`VIDEO_STYLE`), and every
 sweep ends with a showcase per map, every method side by side on its own copy

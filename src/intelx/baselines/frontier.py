@@ -699,11 +699,6 @@ class UpdatedGoalBasedAutonomousExplorer:
 
                 mode = "BASELINE_FRONTIER"
                 chosen_goal_px = None
-                # SUBMITTED_BEHAVIOUR restores what the submitted results used:
-                # travel measured as the number of waypoints in the A* path, a
-                # pass with no frontier inside the window ending the run when
-                # it found no goal, and no end at all once frontiers ran out.
-                submitted = bool(getattr(self.config, 'SUBMITTED_BEHAVIOUR', False))
 
                 # --- 1. Extract and Cluster ALL Frontiers ---
                 # [IDLE-COST] Only on a nav pass. This is DBSCAN over every
@@ -744,11 +739,8 @@ class UpdatedGoalBasedAutonomousExplorer:
                     cands = [f for f in valid_frontiers if f['dist_euclidean'] <= local_radius_px]
 
                     if not cands:
-                        # BASELINE_GLOBAL is also what tells the simulator the
-                        # run is over, so it is set here only under the
-                        # submitted behaviour; otherwise only on exhaustion.
-                        if submitted:
-                            mode = "BASELINE_GLOBAL"
+                        # Nothing inside the window: take every frontier. The
+                        # run ends only once exploration really is exhausted.
                         cands = valid_frontiers
 
                     # --- 3. Greedy A* Selection ---
@@ -780,21 +772,20 @@ class UpdatedGoalBasedAutonomousExplorer:
                         if self.simulator.occ[safe_target_px[1], safe_target_px[0]] == 0:
                             path = astar_with_clearance(
                                 self.simulator.occ, curr_px, safe_target_px,
-                                clearance_m=2.0,
+                                clearance_m=1.0,
                                 resolution=self.config.sim.get('RESOLUTION', 0.05)
                             )
                         else:
                             path = astar_with_clearance(
                                 self.simulator.occ, curr_px, safe_target_px,
-                                clearance_m=2.0,
+                                clearance_m=1.0,
                                 resolution=self.config.sim.get('RESOLUTION', 0.05)
                             )
 
 
                         if path is not None:
-                            travel_distance = (len(path) if submitted
-                                               else _path_length_px(path)
-                                               ) * self.config.sim.get('RESOLUTION', 0.05)
+                            travel_distance = (_path_length_px(path)
+                                               * self.config.sim.get('RESOLUTION', 0.05))
                             frontier_size = cand['size']
 
                             score = (self.config.POTENTIAL_SCALE * travel_distance) - (
@@ -839,7 +830,7 @@ class UpdatedGoalBasedAutonomousExplorer:
                                   "%d candidate(s)), retry %d/5"
                                   % (len(all_frontiers), len(cands), n_no_goal))
 
-                elif nav_request_pending and not submitted:
+                elif nav_request_pending:
                     # AutoX stops once the global frontier count falls below a
                     # threshold. With none left there is nothing to go to, and
                     # answering None as BASELINE_FRONTIER would re-request
@@ -1013,7 +1004,7 @@ class UpdatedGoalBasedAutonomousExplorer:
 
                                 path_result = astar_with_clearance(
                                     self.simulator.occ, robot_px, goal_px_coords,
-                                    clearance_m=2.0,
+                                    clearance_m=1.0,
                                     resolution=self.config.sim.get('RESOLUTION', 0.05)
                                 )
 

@@ -39,7 +39,7 @@ import os
 
 import torch
 
-from intelx.common import apply_submitted_behaviour, create_model_for_inference
+from intelx.common import create_model_for_inference
 from intelx.explorer import UpdatedGoalBasedAutonomousExplorer
 from intelx.sim.simulator import ExplorationSimulator
 
@@ -60,7 +60,6 @@ def main(argv=None):
 
     config = ExplorationConfig()
     os.makedirs(config.output_dir, exist_ok=True)
-    apply_submitted_behaviour(config)
 
     print("Loading model...")
     model = create_model_for_inference(

@@ -72,6 +72,14 @@ def area_per_metre(curve, free_area_m2):
     return float(curve[-1][2] / 100.0 * free_area_m2 / total_path)
 
 
+def area_per_second(curve, free_area_m2, seconds):
+    """Square metres of free space covered per second of the run (final): the
+    paper's eta_t, with the trial duration as the wall-clock time of the run."""
+    if len(curve) == 0 or seconds <= 1e-9:
+        return 0.0
+    return float(curve[-1][2] / 100.0 * free_area_m2 / seconds)
+
+
 def path_normalised(total_path_m, free_area_m2):
     """Path length in units of sqrt(free area) -- dimensionless, so runs on maps
     of very different size can be pooled or averaged meaningfully."""
@@ -150,6 +158,7 @@ def compute_all(curve, traj, goals, meta):
         out[f'reached_{int(c)}'] = int(v is not None)
     out['auc_coverage'] = auc_coverage(curve, budget)
     out['area_per_metre'] = area_per_metre(curve, free_area)
+    out['area_per_second'] = area_per_second(curve, free_area, wall_s)
     pn = path_normalised(total_path, free_area)
     out['path_norm'] = pn if pn is not None else ''
 
@@ -180,7 +189,7 @@ def compute_all(curve, traj, goals, meta):
 METRIC_COLUMNS = [
     'total_path_m', 'final_coverage',
     'path_at_90', 'reached_90', 'path_at_95', 'reached_95', 'path_at_99', 'reached_99',
-    'auc_coverage', 'area_per_metre', 'path_norm',
+    'auc_coverage', 'area_per_metre', 'area_per_second', 'path_norm',
     'success', 'stop_reason', 'censored',
     'wall_s', 'planning_calls', 'planning_per_m', 's_per_m', 'ms_per_decision',
     'total_turn_rad', 'turn_rad_per_m', 'reversals', 'reversals_per_100m', 'revisit_ratio',
@@ -195,6 +204,7 @@ METRIC_INFO = {
     'path_norm':         ('Norm. path',       'lower',  '{:.2f}'),
     'auc_coverage':      ('AUC cov.',         'higher', '{:.3f}'),
     'area_per_metre':    ('m2 / m',           'higher', '{:.2f}'),
+    'area_per_second':   ('m2 / s',           'higher', '{:.2f}'),
     'success':           ('Success (%)',      'higher', '{:.0f}'),
     'final_coverage':    ('Coverage (%)',     'higher', '{:.1f}'),
     'wall_s':            ('Time (s)',         'lower',  '{:.0f}'),

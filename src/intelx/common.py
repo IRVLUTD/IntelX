@@ -373,17 +373,8 @@ SHORTCUT_MAX_LOOKAHEAD = 60
 # stalled with the robot parked one pixel inside a wall. A start that falls on
 # a wall is moved to the nearest passable cell within this many pixels, which
 # matches the waypoint tolerance that put it there. A robot genuinely inside a
-# wall is still refused. 0 restores the behaviour the submitted results were
-# produced with, which SUBMITTED_BEHAVIOUR in the config does.
-DEFAULT_START_SNAP_PX = 3
-START_SNAP_PX = DEFAULT_START_SNAP_PX
-
-
-def apply_submitted_behaviour(config):
-    """Make the planners match the config's SUBMITTED_BEHAVIOUR setting."""
-    global START_SNAP_PX
-    START_SNAP_PX = (0 if getattr(config, 'SUBMITTED_BEHAVIOUR', False)
-                     else DEFAULT_START_SNAP_PX)
+# wall is still refused.
+START_SNAP_PX = 3
 
 
 def nearest_free_cell(occ, xy, max_r=None):

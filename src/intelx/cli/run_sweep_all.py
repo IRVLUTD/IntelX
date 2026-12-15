@@ -192,7 +192,10 @@ class SWEEP:
     # the old Tier-0 file used 1005..1014, the old Tier-1 file used 1000..1004.
     # Whatever you choose, it now applies to EVERY method, which is the point.
     SEED_BASE = 1001
-    RUNS_PER_MAP = 1
+    # The paper's protocol: 20 runs on each held-out floor plan and 10 on each
+    # out-of-distribution map (any map under ood/ in MAPS).
+    RUNS_PER_MAP = 20
+    OOD_RUNS_PER_MAP = 10
     MAP_RUNS = {}                          # {"corridor1": 6}  per-map override
 
     # A mode that cannot afford the full RUNS_PER_MAP takes a PREFIX of the same
@@ -426,14 +429,6 @@ class SWEEP:
         "PREEMPT_MIN_SCORE": 0.005,        # default 0.0005 is the noise floor
         "BRANCH_ORDER": "weakest",
         "LOCAL_FIELD": "unet",
-        # --- baselines -------------------------------------------------------
-        # False runs every baseline as its cited paper defines it. True restores
-        # the behaviour the submitted results were produced with: the travel
-        # cost counted in waypoints, the original Cost-Utility and Geometric IG
-        # scores, the one-pass exhaustion (see intelx.baselines.simple), and A*
-        # refusing to plan from a robot one pixel inside a wall
-        # (intelx.common.START_SNAP_PX).
-        "SUBMITTED_BEHAVIOUR": False,
     }
 
     # --- parallelisation --------------------------------------------------
@@ -1145,8 +1140,6 @@ def _pin_config(config):
     for k, v in getattr(config, 'PIN_CONFIG', {}).items():
         setattr(config, k, v)
         applied[k] = v
-    from intelx.common import apply_submitted_behaviour
-    apply_submitted_behaviour(config)
     return applied
 
 
@@ -1161,8 +1154,17 @@ def _modes_for_map(config, map_name):
 
 
 def _runs_for_map(config, map_name):
-    """Spawns drawn for this map: the most any single mode will use."""
-    return int(getattr(config, 'MAP_RUNS', {}).get(map_name, config.RUNS_PER_MAP))
+    """Spawns drawn for this map: the most any single mode will use. An
+    out-of-distribution map (one under ood/ in MAPS) takes OOD_RUNS_PER_MAP."""
+    explicit = getattr(config, 'MAP_RUNS', {})
+    if map_name in explicit:
+        return int(explicit[map_name])
+    ood = {os.path.splitext(os.path.basename(str(p)))[0]
+           for p in getattr(config, 'MAPS', [])
+           if '/ood/' in str(p).replace(os.sep, '/')}
+    if map_name in ood:
+        return int(getattr(config, 'OOD_RUNS_PER_MAP', config.RUNS_PER_MAP))
+    return int(config.RUNS_PER_MAP)
 
 
 def _runs_for_mode(config, map_name, mode):
