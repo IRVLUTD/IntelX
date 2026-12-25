@@ -2,7 +2,20 @@
 
 ## Citation
 
-Coming soon. The BibTeX for the paper will be posted here once it is on arXiv.
+```bibtex
+@misc{dosi2026intelxautonomousindoorexploration,
+      title={IntelX: Autonomous Indoor Exploration via Local Coverage Gain Prediction and Structure-Aware Planning},
+      author={Saurav Dosi and Itay Kadosh and Yu Xiang},
+      year={2026},
+      eprint={2612.40651},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.40651},
+}
+```
+
+`CITATION.cff` in the repository cites the same paper, and GitHub's
+"Cite this repository" button reads it.
 
 ## Licenses
 

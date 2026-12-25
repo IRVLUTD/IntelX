@@ -19,7 +19,7 @@
 
 <br>
 
-<img src="docs/assets/buttons/arxiv.svg" height="30" alt="arXiv (Coming Soon)">
+<a href="https://arxiv.org/abs/2612.40651"><img src="docs/assets/buttons/arxiv.svg" height="30" alt="arXiv"></a>
 <a href="https://irvlutd.github.io/IntelX/"><img src="docs/assets/buttons/project-page.svg" height="30" alt="Project Page"></a>
 <a href="https://irvlutd.github.io/IntelX/#demo"><img src="docs/assets/buttons/live-demo.svg" height="30" alt="Live Demo"></a>
 <a href="https://irvlutd.github.io/IntelX/#video"><img src="docs/assets/buttons/video.svg" height="30" alt="Video"></a>
@@ -110,7 +110,17 @@ against.
 
 ## Citation
 
-Coming soon. The BibTeX for the paper will be posted here once it is on arXiv.
+```bibtex
+@misc{dosi2026intelxautonomousindoorexploration,
+      title={IntelX: Autonomous Indoor Exploration via Local Coverage Gain Prediction and Structure-Aware Planning},
+      author={Saurav Dosi and Itay Kadosh and Yu Xiang},
+      year={2026},
+      eprint={2612.40651},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.40651},
+}
+```
 
 ## Getting Started
 
