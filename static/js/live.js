@@ -19,6 +19,7 @@
   var ORT_LOCAL = 'static/live/ort/', JS_DIR = 'static/js/';
   var CV_URL = 'https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.12.0-release.1/dist/opencv.js';
   var MODEL = 'static/live/model/', MAPS = 'static/live/maps/';
+  var FIRST_EXAMPLE = 'houseexpo_small_2';    // loaded on arrival; the menu keeps index.json's order
   var DRAW_W = 600, DRAW_H = 400;            // a new drawing: 30 x 20 m
   var MAX_SIDE = 1600;                        // 80 m at 0.05 m per cell
   var devPort = (function () {
@@ -753,7 +754,9 @@
     S.examples = list;
     var sel = $('.live__example');
     sel.innerHTML = list.map(function (m, i) { return '<option value="' + i + '">' + m.title + ' (' + m.group + ')</option>'; }).join('');
-    loadExample(list[0]);
+    var first = Math.max(0, list.findIndex(function (m) { return m.id === FIRST_EXAMPLE; }));
+    sel.value = String(first);
+    loadExample(list[first]);
   }).catch(function () { newDrawing(); });
   drawChart(); setRunLabel();
   S.loadFile = loadUpload;                    // for scripted tests of the upload path
