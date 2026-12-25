@@ -152,7 +152,7 @@
         </div>
         <div class="live__panel live__upload" data-panel="upload" hidden>
           <label class="live__filebtn">Choose a Map<input type="file" class="live__file" accept=".png,.jpg,.jpeg,.pgm,image/*"></label>
-          <label class="live__mpplabel">Metres per pixel <input type="number" class="live__mpp" value="0.05" min="0.005" max="1" step="0.005"></label>
+          <label class="live__mpplabel">Meters per pixel<input type="number" class="live__mpp" value="0.05" min="0.005" max="1" step="0.005"></label>
         </div>
       </div>
       <div class="live__stage">
@@ -177,7 +177,7 @@
         <label class="live__check"><input type="checkbox" class="live__showfield" checked> Predicted Field</label>
         <label class="live__check"><input type="checkbox" class="live__showmarks" checked> Planner</label>
       </div>
-      <div class="race__chart live__chart" role="img" aria-label="Coverage against distance travelled"></div>
+      <div class="race__chart live__chart" role="img" aria-label="Coverage against distance traveled"></div>
       <p class="race__status live__status" role="status"></p>
     </div>
   </div>
@@ -246,7 +246,7 @@
       <button class="zoom" type="button" data-full="static/img/fig1_overview.webp" aria-label="Enlarge the method overview figure">
         <img src="static/img/fig1_overview.webp" width="2063" height="932" alt="IntelX overview. A robot in an unseen 2D environment observes with a 220 degree laser. Its local window is turned into a robot-frame occupancy image, a U-Net predicts a coverage heatmap, the field splits into ranked components and junction branches, and the local and global planners use them, falling back to frontier centroids when stuck.">
       </button>
-      <figcaption><b>Overview.</b> The robot observes with a 220° laser, focuses on a 20 m window in its own frame, asks the predictor how much more it can see, reads candidate directions and junctions off the field, and plans locally and globally, falling back to frontier centroids when stuck.</figcaption>
+      <figcaption><b>Overview of IntelX.</b> The simulation, the local coverage gain prediction module, and the local and global planners.</figcaption>
     </figure>
 
     <h3 class="h3">Architecture</h3>
@@ -257,7 +257,7 @@
     <figure class="tour" id="tour" data-src="static/img/fig2_architecture.webp" data-w="4030" data-h="1680" style="margin-top:0">
       <div class="tour__stage">
         <div class="tour__camera" id="tour-camera">
-          <img src="static/img/fig2_architecture.webp" width="4030" height="1680" alt="IntelX architecture. (a) Dataset collection: train and test maps, map complexity, 2D simulation into a local window, shows, seasons and episodes producing pairs of occupancy images and coverage-gain fields. (b) The coverage prediction model, a U-Net with a ResNet-34 encoder trained with a weighted MSE loss. (c) The local and global policy: the single component mode, pose sampling for junction verification, junctions with branches, and the global planner over frontiers and active branches.">
+          <img src="static/img/fig2_architecture.webp" width="4030" height="1680" alt="IntelX architecture. (a) Dataset collection: train and test maps, map complexity, 2D simulation into a local window, shows, seasons and episodes producing pairs of occupancy images and coverage-gain fields. (b) The coverage prediction model, a U-Net with a ResNet-34 encoder trained with a scaled MSE loss. (c) The local and global policy: the single component mode, pose sampling for junction verification, junctions with branches, and the global planner over frontiers and active branches.">
           <svg class="tour__flows" viewBox="0 0 4030 1680" aria-hidden="true"><g id="tour-flows"></g></svg>
         </div>
       </div>
@@ -296,7 +296,7 @@
       </ol>
       <figure class="stepper__view">
         <div class="stepper__frame"><img alt="" width="685" height="685"></div>
-        <img class="stepper__key" alt="Colour scale for coverage gain Δρ, from 0 to about 0.05" width="730" height="213" hidden>
+        <img class="stepper__key" alt="Color scale for coverage gain Δρ, from 0 to about 0.05" width="730" height="213" hidden>
       </figure>
     </div>
   </div>
@@ -311,13 +311,13 @@
     <div class="split">
       <div class="text">
         <p>Given the robot's local scan image I<sub>t</sub>, the network regresses the expected coverage gain Δρ at every pixel of the 20 m window. It is a U-Net with a ResNet-34 encoder at depth 5, adapted for single-channel input and trained from scratch. Four decoder stages of width 256, 128, 64 and 32 with bilinear upsampling and skip connections end in a sigmoid over the 400 × 400 window, 24.4 M parameters in all.</p>
-        <p>Training uses a weighted MSE (λ = 10<sup>8</sup>), which keeps the gradients of gains as small as 10<sup>−4</sup> clear of the FP16 denormal range. Because the input is an occupancy image, the same predictor can be retrained for other ranges, fields of view and beam counts, confining the sim-to-real gap to how occupancy is rendered.</p>
+        <p>Training uses a scaled MSE (λ = 10<sup>8</sup>), which keeps the gradients of gains as small as 10<sup>−4</sup> clear of the FP16 denormal range. Because the input is an occupancy image, the same predictor can be retrained for other ranges, fields of view and beam counts, confining the sim-to-real gap to how occupancy is rendered.</p>
       </div>
       <figure class="figure">
         <button class="zoom" type="button" data-full="static/img/fig3_prediction.webp" aria-label="Enlarge the prediction examples">
           <img src="static/img/fig3_prediction.webp" width="1030" height="612" loading="lazy" alt="Predicted fields against ground truth in four situations: at the initial spawn the prediction is bidirectional and correct, partly explored it predicts gain behind the robot, inside an explored room it predicts low coverage, and at a junction the ranking of two directions is reversed.">
         </button>
-        <figcaption>Predicted Ĥ<sub>t</sub> against ground truth H, each on its own scale. (a)–(c) are correct; at the junction in (d) the ranking of two directions is reversed.</figcaption>
+        <figcaption>Predicted Ĥ<sub>t</sub> against ground truth H<sub>t</sub>, each on its own scale. (a)–(c) are correct; at the junction in (d) the ranking of two directions is reversed.</figcaption>
       </figure>
     </div>
     <div class="tablewrap">
@@ -329,7 +329,7 @@
     <!-- ---------------------------- local planner ---------------------------- -->
     <h3 class="h3" id="planner">Local Planner</h3>
     <div class="text">
-      <p>The field is smoothed and its mass gathered into a 72-bin angular histogram around the robot. Its peaks split the window into angular components, and when a single component survives, its intensity-weighted centroid becomes the goal. The global maximum sits deep inside a room, and one centroid over the whole field lands almost on the robot, since opposing lobes cancel. The component centroid is the only goal far enough to be worth travelling to and near enough to explore the room completely.</p>
+      <p>The field is smoothed and its mass gathered into a 72-bin angular histogram around the robot. Its peaks split the window into angular components, and when a single component survives, its intensity-weighted centroid becomes the goal. The global maximum sits deep inside a room, and one centroid over the whole field lands almost on the robot, since opposing lobes cancel. The component centroid is the only goal far enough to be worth traveling to and near enough to explore the room completely.</p>
     </div>
     <div class="tablewrap">
       <table class="tbl tbl--small">
@@ -391,7 +391,7 @@
   <div class="wrap">
     <h2 class="h2" id="results-h">Results</h2>
     <div class="text">
-      <p>Each trial draws one spawn by seeded rejection sampling and every method runs from that pose, so a difference between methods is attributable to the policy rather than the start. Below, the trials of the paper's Fig. 6 and of the supplementary video are replayed for all nine methods, synchronized by distance travelled: the three held-out KTH floor plans, seven out-of-distribution maps from HouseExpo, Modified Swiss Dwellings and AWS RoboMaker, and the fourth floor of the ECSS building at UT Dallas, a map built with SLAM from a real robot's laser scans. Pick a map, then play or scrub; hovering over a method highlights its coverage curve.</p>
+      <p>Each trial draws one spawn by seeded rejection sampling and every method runs from that pose, so a difference between methods is attributable to the policy rather than the start. Below, the trials of the paper's Fig. 6 and of the supplementary video are replayed for all nine methods, synchronized by distance traveled: the three held-out KTH floor plans, seven out-of-distribution maps from HouseExpo, Modified Swiss Dwellings and AWS RoboMaker, and the fourth floor of the ECSS building at UT Dallas, a map built with SLAM from a real robot's laser scans. Pick a map, then play or scrub; hovering over a method highlights its coverage curve.</p>
     </div>
   </div>
 
@@ -421,7 +421,7 @@
           <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
           <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
         </button>
-        <label class="race__scrub" for="race-scrub"><span class="sr">Distance travelled</span>
+        <label class="race__scrub" for="race-scrub"><span class="sr">Distance traveled</span>
           <input type="range" id="race-scrub" min="0" max="1000" step="0.5" value="0">
         </label>
         <output class="race__dist" id="race-dist" for="race-scrub">0 m</output>
@@ -432,7 +432,7 @@
         </div>
       </div>
       <div class="race__grid" id="race-grid"></div>
-      <div class="race__chart" id="race-chart" role="img" aria-label="Coverage against distance travelled for every method on this map"></div>
+      <div class="race__chart" id="race-chart" role="img" aria-label="Coverage against distance traveled for every method on this map"></div>
       <div class="race__legend" id="race-legend"></div>
       <p class="race__status" id="race-status" role="status"></p>
     </div>
@@ -464,7 +464,10 @@
 <!-- ============================== ABLATIONS ============================== -->
 <section class="section" id="ablations" aria-labelledby="ablations-h">
   <div class="wrap">
-    <h2 class="h2" id="ablations-h">Ablations</h2>
+    <h2 class="h2" id="ablations-h">Ablation Study</h2>
+    <div class="text">
+      <p>Each ablation changes one component at a time, one run per arm from the same spawn, so it shows each effect's direction.</p>
+    </div>
   </div>
   <!-- Each ablation is a replay like the baselines race, drawn by static/js/race.js
        from static/ablation/<name>/ (built by build_ablation.py) -->
@@ -476,7 +479,7 @@
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
             <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
           </button>
-          <label class="race__scrub" for="abl-branch-scrub"><span class="sr">Distance travelled</span>
+          <label class="race__scrub" for="abl-branch-scrub"><span class="sr">Distance traveled</span>
             <input type="range" id="abl-branch-scrub" min="0" max="1000" step="0.5" value="0">
           </label>
           <output class="race__dist" for="abl-branch-scrub">0 m</output>
@@ -487,11 +490,11 @@
           </div>
         </div>
         <div class="race__grid"></div>
-        <div class="race__chart" role="img" aria-label="Coverage against distance travelled for IntelX and the two ablations"></div>
+        <div class="race__chart" role="img" aria-label="Coverage against distance traveled for IntelX and the two ablations"></div>
         <div class="race__legend"></div>
         <p class="race__status" role="status"></p>
       </div>
-      <figcaption><b>Weakest First, With the Learned Field.</b> On Medium Office 6, IntelX reaches 99% in 516 m. Committing to the strongest branch first needs 679 m, 32% more, and replacing the learned field with geometric information gain stops at 98.2% after 1,060 m.</figcaption>
+      <figcaption><b>Weakest First, With the Learned Field.</b> On Medium Office 6, IntelX reaches 99% in 516 m. A strongest-first branch order takes the corridor's long side first and leads early, 60% against 43% at 250 m, but must return for the short side, which IntelX clears within 155 m, and reaches 99% only at 679 m; on Small Office 2 the two orders tie. The geometric gain field, the unexplored free area that one scan from each goal on the 2.5 m ring would reveal, ray-cast on the full map, replaces the network in the local planner and in N-polygon verification alike. It ends on frontier exhaustion at 98.2% after 1,060 m here and at 98.9% on Small Office 3: the learned field captures more than visible area.</figcaption>
     </figure>
 
     <figure class="ablation">
@@ -501,7 +504,7 @@
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
             <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
           </button>
-          <label class="race__scrub" for="abl-local-scrub"><span class="sr">Distance travelled</span>
+          <label class="race__scrub" for="abl-local-scrub"><span class="sr">Distance traveled</span>
             <input type="range" id="abl-local-scrub" min="0" max="1000" step="0.5" value="0">
           </label>
           <output class="race__dist" for="abl-local-scrub">0 m</output>
@@ -512,11 +515,11 @@
           </div>
         </div>
         <div class="race__grid"></div>
-        <div class="race__chart" role="img" aria-label="Coverage against distance travelled for the local planner alone and for IntelX"></div>
+        <div class="race__chart" role="img" aria-label="Coverage against distance traveled for the local planner alone and for IntelX"></div>
         <div class="race__legend"></div>
         <p class="race__status" role="status"></p>
       </div>
-      <figcaption><b>Local Alone Stalls.</b> In this run on Small Office 1, the local planner alone stalls at 91.1% after 88 m, planning goal after goal without moving. With junction memory and the frontier fallback, IntelX reaches 99% in 124 m.</figcaption>
+      <figcaption><b>Local Alone Stalls.</b> Fig. 4(e)–(h) shows the local planner alone stalling at 89.9%. In this separate run on Small Office 1, it stalls at 91.1% after 88 m, planning goal after goal without moving. With junction memory and the frontier fallback, IntelX reaches 99% in 124 m.</figcaption>
     </figure>
   </div>
 </section>

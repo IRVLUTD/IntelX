@@ -159,7 +159,7 @@
       if (!g) return;
       var m = rescale({ W: g.w, H: g.h, occ: occFromGray(g) }, mpp);
       if (!m) { setStatus('No free space found in that image. Walls should be dark and floor light.'); return; }
-      if (m.W > MAX_SIDE || m.H > MAX_SIDE) { setStatus('That map is ' + fmt(m.W * RES) + ' × ' + fmt(m.H * RES) + ' m; the demo takes up to 80 m a side. Check the metres per pixel.'); return; }
+      if (m.W > MAX_SIDE || m.H > MAX_SIDE) { setStatus('That map is ' + fmt(m.W * RES) + ' × ' + fmt(m.H * RES) + ' m; the demo takes up to 80 m a side. Check the meters per pixel.'); return; }
       setMap(m, file.name.replace(/\.[^.]+$/, ''), null);
       hudMeta.textContent = fmt(freeArea(m)) + ' m² · ' + fmt(m.W * RES) + ' × ' + fmt(m.H * RES) + ' m';
       setStatus('Loaded at ' + mpp + ' m per pixel. Check the spawn (the Spawn tool moves it), then press Start.');
@@ -347,7 +347,7 @@
     var g = mk('g', { 'class': 'grid' }, svg);
     [0, 25, 50, 75, 100].forEach(function (v) { mk('line', { x1: L, x2: Wv - R, y1: Y(v), y2: Y(v) }, g); mk('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg).textContent = v + '%'; });
     for (var v = 0; v <= dmax + 1e-6; v += st) { mk('line', { x1: X(v), x2: X(v), y1: T, y2: Hv - B }, g); mk('text', { x: X(v), y: Hv - B + 18, 'text-anchor': 'middle' }, svg).textContent = fmt(v); }
-    mk('text', { x: (L + Wv - R) / 2, y: Hv - 2, 'text-anchor': 'middle' }, svg).textContent = 'Distance Travelled [m]';
+    mk('text', { x: (L + Wv - R) / 2, y: Hv - 2, 'text-anchor': 'middle' }, svg).textContent = 'Distance Traveled [m]';
     mk('line', { 'class': 'target', x1: L, x2: Wv - R, y1: Y(99), y2: Y(99) }, svg);
     mk('text', { x: L + 6, y: Y(99) - 6 }, svg).textContent = '99% Target';
     if (ex && ex.curve.length > 1) {

@@ -93,14 +93,14 @@
     { name: 'ResNet-18', params: '14.3M', v: [5.80, 0.22, 9.22, 25.5, 5.6] },
     { name: 'IntelX (ResNet-34)', params: '24.4M', v: [3.62, 0.44, 1.38, 66.3, 8.1], ours: true }
   ];
-  // Table 1: name, rooms, area m2, kappa, shows.
+  // Table 1: name, rooms, area m2, kappa, shows, seasons (a show ending early writes fewer).
   var T1 = [
-    ['Small House AWS', 3, 153, 55, 133], ['Small Lounge 1', 8, 691, 346, 840], ['Small Lounge 2', 6, 940, 399, 969],
-    ['Small Office 1', 13, 670, 421, 1025], ['Corridor 1', 19, 1128, 783, 1904], ['Small Office 2', 21, 1517, 1061, 2580],
-    ['Medium Office 3', 28, 1339, 1063, 2585], ['Atrium 1', 19, 1971, 1296, 3152], ['Medium Office 5', 27, 1978, 1482, 3605],
-    ['Medium Office 2', 33, 2132, 1706, 4148], ['Medium Office 1', 29, 3634, 2662, 6474], ['Large Office 6', 46, 3219, 2776, 6751],
-    ['Large Office 3', 51, 3349, 2978, 7241], ['Large Office 5', 56, 3564, 3249, 7900], ['Large Office 2', 82, 4407, 4445, 10810],
-    ['Medium Office 4', 47, 5482, 4568, 11109], ['Large Office 1', 70, 5540, 5206, 12659], ['Large Office 4', 99, 6441, 6627, 16115]
+    ['Small House AWS', 3, 153, 55, 133, 1327], ['Small Lounge 1', 8, 691, 346, 840, 8402], ['Small Lounge 2', 6, 940, 399, 969, 9693],
+    ['Small Office 1', 13, 670, 421, 1025, 10250], ['Corridor 1', 19, 1128, 783, 1904, 19039], ['Small Office 2', 21, 1517, 1061, 2580, 25801],
+    ['Medium Office 3', 28, 1339, 1063, 2585, 25848], ['Atrium 1', 19, 1971, 1296, 3152, 31519], ['Medium Office 5', 27, 1978, 1482, 3605, 36051],
+    ['Medium Office 2', 33, 2132, 1706, 4148, 41481], ['Medium Office 1', 29, 3634, 2662, 6474, 64738], ['Large Office 6', 46, 3219, 2776, 6751, 67509],
+    ['Large Office 3', 51, 3349, 2978, 7241, 72408], ['Large Office 5', 56, 3564, 3249, 7900, 78998], ['Large Office 2', 82, 4407, 4445, 10810, 108102],
+    ['Medium Office 4', 47, 5482, 4568, 11109, 111094], ['Large Office 1', 70, 5540, 5206, 12659, 126593], ['Large Office 4', 99, 6441, 6627, 16115, 161147]
   ];
   var fmt = function (v, d) { return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
   var dec = function (v) { var s = String(v); return s.indexOf('.') < 0 ? 0 : Math.min(3, s.split('.')[1].length); };
@@ -147,7 +147,7 @@
     { t: 'Simulate and Allocate', r: [30, 30, 830, 900], c: 'A 2D simulator renders a 220° laser into a 20 × 20 m robot-frame window at 0.05 m per pixel. Each of the 18 training maps gets samples in proportion to its complexity κ.' },
     { t: 'Shows, Seasons, Episodes', r: [840, 30, 740, 900], c: 'A show walks outward through 10 seasons. At each season, 157 goals on a 2.5 m ring are replayed as episodes from the frozen state.' },
     { t: 'Training Pairs', r: [1540, 30, 900, 900], c: 'Every season becomes one pair: the occupancy image I<sub>t</sub> and the field H<sub>t</sub> of coverage gain Δρ that its episodes actually measured.' },
-    { t: 'The Predictor', r: [2470, 20, 1545, 920], c: 'A U-Net with a ResNet-34 encoder regresses Ĥ<sub>t</sub> ∈ [0, 1]<sup>W×W</sup> from I<sub>t</sub>, trained against H<sub>t</sub> with a weighted MSE.' },
+    { t: 'The Predictor', r: [2470, 20, 1545, 920], c: 'A U-Net with a ResNet-34 encoder regresses Ĥ<sub>t</sub> ∈ [0, 1]<sup>W×W</sup> from I<sub>t</sub>, trained against H<sub>t</sub> with a scaled MSE.' },
     { t: 'Local Planner', r: [30, 960, 700, 705], c: 'When one angular component survives, its intensity-weighted centroid is the goal, g<sub>t</sub> = μ(Ĥ<sub>t</sub>), reached by A*.' },
     { t: 'Junction Verification', r: [690, 960, 2160, 705], c: 'More than one component proposes a junction. It registers only if at least 5 of 11 poses see it, and the robot then commits to the weakest branch.' },
     { t: 'Global Planner', r: [2850, 960, 1170, 705], c: 'Junction nodes keep their branches. New frontiers claim the branch that reaches them most cheaply, and when the window offers nothing the robot heads for the nearest active branch or frontier by A* distance.' }
@@ -286,7 +286,7 @@
       var row = el('div', 'ab');
       row.innerHTML = '<span class="ab__name">' + r[0] + '</span><span class="ab__track"><span class="ab__bar"></span></span>' +
         '<span class="ab__val">' + fmt(r[4], 0) + '</span>' +
-        '<span class="ab__tip">' + r[1] + ' rooms · ' + fmt(r[2], 0) + ' m² · κ ' + fmt(r[3], 0) + ' · ' + fmt(r[4] * 10, 0) + ' seasons</span>';
+        '<span class="ab__tip">' + r[1] + ' rooms · ' + fmt(r[2], 0) + ' m² · κ ' + fmt(r[3], 0) + ' · ' + fmt(r[5], 0) + ' seasons</span>';
       host.appendChild(row); bars.push([$('.ab__bar', row), r[4] / max]);
     });
     var tot = el('div', 'ab ab--total');
@@ -305,7 +305,7 @@
   (function t2() {
     var t = $('#table2'); if (!t) return;
     var head = ['Model', 'Params', 'MAE ×10³ ↓', 'R² ↑', 'ε<sub>pk</sub> [m] ↓', 'α<sub>30</sub> [%] ↑', 'Time [ms] ↓'];
-    var lower = [true, false, true, false, true];
+    var lower = [true, false, true, false, true], digits = [2, 2, 2, 1, 1];   // as printed in the paper
     var best = [0, 1, 2, 3, 4].map(function (c) {
       var vs = T2.filter(function (r) { return r.v[c] != null && r.name !== 'All-Zero'; }).map(function (r) { return r.v[c]; });
       return lower[c] ? Math.min.apply(null, vs) : Math.max.apply(null, vs);
@@ -314,7 +314,7 @@
     T2.forEach(function (r) {
       h += '<tr' + (r.ours ? ' class="is-ours"' : '') + '><td>' + r.name + (r.note ? '<sup>' + r.note + '</sup>' : '') + '</td><td>' + r.params + '</td>';
       r.v.forEach(function (v, c) {
-        h += v == null ? '<td>–</td>' : '<td' + (v === best[c] ? ' class="best"' : '') + '>' + fmt(v, dec(v)) + '</td>';
+        h += v == null ? '<td>–</td>' : '<td' + (v === best[c] ? ' class="best"' : '') + '>' + fmt(v, digits[c]) + '</td>';
       });
       h += '</tr>';
     });
@@ -340,19 +340,18 @@
     var t = $('#table3'), host = $('#t3-tabs'); if (!t || !host) return;
     tabs(host, Object.keys(T3), function (name) {
       var rows = T3[name].rows;
-      var complete = rows.map(function (r) { return r[1][0] >= 99.0 && r[1][1] === 0; });
-      var p99 = Math.min.apply(null, rows.filter(function (r, i) { return complete[i]; }).map(function (r) { return r[0][0]; }));
+      var p99 = Math.min.apply(null, rows.map(function (r) { return r[0][0]; }));
       var rho = Math.max.apply(null, rows.map(function (r) { return r[1][0]; }));
       var ed = Math.max.apply(null, rows.map(function (r) { return r[2][0]; }));
       var et = Math.max.apply(null, rows.map(function (r) { return r[3][0]; }));
-      var h = '<caption>' + name + ' (' + T3[name].area + '). Bold marks the best P99 among methods that complete every trial, the highest coverage and the best efficiencies.</caption>' +
+      var h = '<caption>' + name + ' (' + T3[name].area + '). Bold marks the best value in each column.</caption>' +
         '<thead><tr><th scope="col">Method</th><th scope="col">P99 [m] ↓</th><th scope="col">ρ [%] ↑</th><th scope="col">η<sub>d</sub> [m²/m] ↑</th><th scope="col">η<sub>t</sub> [m²/s] ↑</th></tr></thead><tbody>';
       var g = '';
       METHODS.forEach(function (m, i) {
         if (m.group !== g && m.key !== 'ours') { g = m.group; h += groupRow(g, 5); }
         var r = rows[i];
         h += '<tr' + (m.key === 'ours' ? ' class="is-ours"' : '') + '><td><span class="dot" style="background:var(--m-' + m.key + ')"></span>' + m.label + '</td>' +
-          cell(r[0], 1, complete[i] && r[0][0] === p99) + cell(r[1], 1, r[1][0] === rho) + cell(r[2], 2, r[2][0] === ed) + cell(r[3], 2, r[3][0] === et) + '</tr>';
+          cell(r[0], 1, r[0][0] === p99) + cell(r[1], 1, r[1][0] === rho) + cell(r[2], 2, r[2][0] === ed) + cell(r[3], 2, r[3][0] === et) + '</tr>';
       });
       t.innerHTML = h + '</tbody>';
     }, 'Large Office 7');

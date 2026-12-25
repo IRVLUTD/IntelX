@@ -449,7 +449,7 @@
         mk('line', { x1: X(v), x2: X(v), y1: T, y2: Hv - Bm }, g);
         mk('text', { x: X(v), y: Hv - Bm + 18, 'text-anchor': 'middle' }).textContent = fmtInt(v);
       }
-      mk('text', { x: (L + Wv - R) / 2, y: Hv - 2, 'text-anchor': 'middle' }).textContent = 'Distance Travelled [m]';
+      mk('text', { x: (L + Wv - R) / 2, y: Hv - 2, 'text-anchor': 'middle' }).textContent = 'Distance Traveled [m]';
       mk('line', { 'class': 'target', x1: L, x2: Wv - R, y1: Y(99), y2: Y(99) });
       mk('text', { x: L + 6, y: Y(99) - 6 }).textContent = '99% Target';
       // Every curve grows with the race, as in the paper's videos: it is drawn

@@ -40,8 +40,8 @@
   --m-mapex: #0072B2;
   --m-ours: #D55E00;
   /* ablation arms */
-  --m-abl_geomig: #56B4E9;
-  --m-abl_strongest: #009E73;
+  --m-abl_geomig: #0072B2;       /* as in the paper's Fig. 7 */
+  --m-abl_strongest: #6B4FA8;
   --m-abl_local: #0072B2;
   /* planner overlays in the ablation replays: the paper's figure palette */
   --ov-rank-1: #D8A200;
