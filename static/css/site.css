@@ -228,6 +228,7 @@ p { margin: 0 0 14px; }
 .stat + .stat { border-left: 1px solid var(--line); }
 .stat__val { font: 500 clamp(40px, 5vw, 58px)/1 var(--f-display); font-variation-settings: "opsz" 72; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
 .stat__val small { font-size: .45em; color: var(--ink-2); letter-spacing: 0; }
+.stat__val sup { font-size: .55em; vertical-align: .76em; margin-left: .04em; letter-spacing: 0; }   /* 10^6 as the README draws it */
 .stat__lbl { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); max-width: 24ch; }
 @media (max-width: 860px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
