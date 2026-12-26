@@ -290,7 +290,7 @@ p { margin: 0 0 14px; }
    title and one-line description below; a click opens the panel full size */
 .story { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 16px; counter-reset: step; }
 .story__step { counter-increment: step; min-width: 0; }
-.story__frame { display: grid; place-items: center; aspect-ratio: 1; padding: 10px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: border-color .2s; }
+.story__frame { display: grid; place-items: center; aspect-ratio: 1; padding: 0; background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: border-color .2s; }
 .story__frame:hover { border-color: var(--line-2); }
 .story__frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .story__cap { margin: 10px 2px 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
