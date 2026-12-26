@@ -44,7 +44,7 @@ The self-test runs the benchmark's own helpers, from spawn sampling and the cove
 
 <p class="ix-note">From the paper: the path gain is over the held-out and out-of-distribution maps, and the speed is Table 2's.</p>
 
-<figure class="ix-figure"><img src="assets/results-large-office7.gif" width="907" height="1062" loading="lazy" alt="All nine methods exploring KTH Large Office 7 from the same spawn, replayed side by side and synchronized by distance travelled, with their coverage curves below. IntelX reaches 99% coverage at 1,687 m; IG-Hector, UPEN, MapEx and Cost-Utility reach it later, and Random Frontier, Nearest Frontier, Geometric IG and Frontier (AutoX) stop short."><figcaption>All nine methods on KTH Large Office 7 from the same spawn, synchronized by distance travelled. The <a href="https://irvlutd.github.io/IntelX/#results">project page</a> replays the other maps too.</figcaption></figure>
+<figure class="ix-figure"><img src="assets/results-large-office7.gif" width="907" height="1062" loading="lazy" alt="All nine methods exploring KTH Large Office 7 from the same spawn, replayed side by side and synchronized by distance traveled, with their coverage curves below. IntelX reaches 99% coverage at 1,688 m; IG-Hector, UPEN, MapEx and Cost-Utility reach it later, and Random Frontier, Nearest Frontier, Geometric IG and Frontier (AutoX) stop short."><figcaption>All nine methods on KTH Large Office 7 from the same spawn, synchronized by distance traveled. The <a href="https://irvlutd.github.io/IntelX/#results">project page</a> replays the other maps too.</figcaption></figure>
 
 ## How It Fits Together
 

@@ -94,9 +94,9 @@ against.
 
 <br>
 
-<img src="docs/assets/results-large-office7.gif" width="100%" alt="All nine methods exploring KTH Large Office 7 from the same spawn, replayed side by side and synchronized by distance travelled, with their coverage curves below. IntelX reaches 99% coverage at 1,687 m; IG-Hector, UPEN, MapEx and Cost-Utility reach it later, and Random Frontier, Nearest Frontier, Geometric IG and Frontier (AutoX) stop short.">
+<img src="docs/assets/results-large-office7.gif" width="100%" alt="All nine methods exploring KTH Large Office 7 from the same spawn, replayed side by side and synchronized by distance traveled, with their coverage curves below. IntelX reaches 99% coverage at 1,688 m; IG-Hector, UPEN, MapEx and Cost-Utility reach it later, and Random Frontier, Nearest Frontier, Geometric IG and Frontier (AutoX) stop short.">
 
-<sub>All nine methods on KTH Large Office 7 from the same spawn, synchronized by distance travelled: the Results replay of the <a href="https://irvlutd.github.io/IntelX/#results">project page</a>, which has the other maps too. Run IntelX on a floor plan of your own in the <a href="https://irvlutd.github.io/IntelX/#demo">live demo</a>.</sub>
+<sub>All nine methods on KTH Large Office 7 from the same spawn, synchronized by distance traveled: the Results replay of the <a href="https://irvlutd.github.io/IntelX/#results">project page</a>, which has the other maps too. Run IntelX on a floor plan of your own in the <a href="https://irvlutd.github.io/IntelX/#demo">live demo</a>.</sub>
 
 <br>
 
