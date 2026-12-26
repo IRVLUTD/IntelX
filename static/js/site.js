@@ -1,4 +1,4 @@
-/* IntelX project page: navigation, the architecture tour, steppers, charts,
+/* IntelX project page: navigation, the architecture tour, charts,
    the paper's tables, the lightbox and the citation. The exploration replays
    live in race.js. */
 (function () {
@@ -252,31 +252,6 @@
     } else { visible = true; }
     go(0); setPlaying(playing);
   })();
-
-  /* ---------------------------------------------------------- steppers */
-  $$('[data-stepper]').forEach(function (root) {
-    var btns = $$('.stepper__list button', root), img = $('.stepper__frame img', root), key = $('.stepper__key', root);
-    var view = $('.stepper__view', root), cap = el('p', 'stepper__cap');
-    view.appendChild(cap);
-    function show(k) {
-      btns.forEach(function (b, j) { if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-      var b = btns[k];
-      img.src = b.getAttribute('data-src');
-      img.alt = $('b', b).textContent + '. ' + $('span', b).textContent;
-      img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
-      if (key) { var kk = b.getAttribute('data-key'); key.hidden = !kk; if (kk) key.src = kk; }
-      cap.innerHTML = '<b>' + $('b', b).textContent + '.</b> ' + $('span', b).innerHTML;
-    }
-    btns.forEach(function (b, k) {
-      b.addEventListener('click', function () { show(k); });
-      b.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); var n = Math.min(btns.length - 1, k + 1); btns[n].focus(); show(n); }
-        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); var p = Math.max(0, k - 1); btns[p].focus(); show(p); }
-      });
-    });
-    btns.forEach(function (b) { var im = new Image(); im.src = b.getAttribute('data-src'); });   // warm the cache
-    show(0);
-  });
 
   /* ------------------------------------------------------ allocation chart */
   (function alloc() {

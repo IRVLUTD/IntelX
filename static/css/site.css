@@ -239,6 +239,7 @@ p { margin: 0 0 14px; }
 /* figures */
 .figure { margin: 28px 0 0; }
 .figure img { width: 100%; height: auto; }
+.figure__anim { width: 100%; height: auto; background: #FFFFFF; cursor: pointer; }
 .figure figcaption, .clip figcaption, .ablation > figcaption { margin: 12px auto 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); max-width: 82ch; text-align: center; }
 .figure figcaption b, .clip figcaption b, .ablation > figcaption b { color: var(--ink); font-weight: 600; }
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
@@ -284,34 +285,21 @@ p { margin: 0 0 14px; }
 .iconbtn[aria-pressed="true"] .i-play { display: none; }
 .iconbtn--solid { background: #363636; color: #FFFFFF; border-color: #363636; }
 
-/* ------------------------------------------------------------- stepper */
-.stepper { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: clamp(18px, 3vw, 36px); align-items: start; margin-top: 24px; }
-.stepper > * { min-width: 0; }
-.stepper__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; border-top: 1px solid var(--line); }
-.stepper__list li { counter-increment: step; border-bottom: 1px solid var(--line); }
-.stepper__list button {
-  width: 100%; text-align: left; display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; row-gap: 2px;
-  padding: 9px 6px; border: 0; background: none; cursor: pointer; color: var(--ink-2);
-}
-.stepper__list button::before { content: counter(step) "."; grid-row: span 2; font: 600 12px/24.75px var(--f-mono); color: var(--mute); }
-.stepper__list b { font-weight: 600; color: var(--ink); font-size: 15px; }
-.stepper__list span { font-size: 13.5px; line-height: 1.45; display: none; }
-.stepper__list button[aria-current="step"] b { color: var(--accent); font-weight: 600; }
-.stepper__list button[aria-current="step"]::before { color: var(--accent); font-weight: 600; }
-.stepper__list button[aria-current="step"] span { display: block; }
-.stepper__list button:hover b { text-decoration: underline; text-underline-offset: 3px; }
-.stepper__view { margin: 0; position: sticky; top: 76px; }
-.stepper__frame { aspect-ratio: 4 / 3; background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; display: grid; place-items: center; overflow: hidden; padding: 12px; }
-.stepper__frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; animation: fadein .4s ease; }
-.stepper__key { width: min(340px, 70%); height: auto; margin: 10px auto 0; }
-.stepper__cap { display: none; margin: 10px 0 0; font-size: 14.5px; color: var(--ink-2); text-align: center; }
-@keyframes fadein { from { opacity: 0; } }
+/* ---------------------------------------------------------- storyboards */
+/* every step of a walkthrough at once: a square frame per panel, its number,
+   title and one-line description below; a click opens the panel full size */
+.story { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 16px; counter-reset: step; }
+.story__step { counter-increment: step; min-width: 0; }
+.story__frame { display: grid; place-items: center; aspect-ratio: 1; padding: 10px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: border-color .2s; }
+.story__frame:hover { border-color: var(--line-2); }
+.story__frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.story__cap { margin: 10px 2px 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.story__cap b { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.story__cap b::before { content: counter(step); flex: none; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: #363636; color: #FFFFFF; font: 600 11.5px/1 var(--f-mono); }
+.story__keyrow { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 16px; margin-top: 10px; }
+.story__keyrow img { grid-column: -2 / -1; width: 100%; height: auto; }
 @media (max-width: 860px) {
-  .stepper { grid-template-columns: 1fr; }
-  .stepper__view { position: static; order: -1; }
-  .stepper__list { grid-template-columns: repeat(2, 1fr); column-gap: 14px; }
-  .stepper__list span, .stepper__list button[aria-current="step"] span { display: none; }
-  .stepper__cap { display: block; }
+  .story, .story__keyrow { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* bars drawn with spans need to be blocks to take a width */

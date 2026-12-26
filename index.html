@@ -13,6 +13,9 @@
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <title>IntelX</title>
+<link rel="icon" href="static/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
@@ -243,10 +246,11 @@
       <p>Local decisions are learned, since the value of a nearby goal turns on geometry too subtle to hand-design. Global decisions are not, since indoor structure is discrete and legible: junctions are read off the same field as multi-peaked angular structure and managed with explicit memory rather than a second network.</p>
     </div>
     <figure class="figure">
-      <button class="zoom" type="button" data-full="static/img/fig1_overview.webp" aria-label="Enlarge the method overview figure">
-        <img src="static/img/fig1_overview.webp" width="2063" height="932" alt="IntelX overview. A robot in an unseen 2D environment observes with a 220 degree laser. Its local window is turned into a robot-frame occupancy image, a U-Net predicts a coverage heatmap, the field splits into ranked components and junction branches, and the local and global planners use them, falling back to frontier centroids when stuck.">
-      </button>
-      <figcaption><b>Overview of IntelX.</b> The simulation, the local coverage gain prediction module, and the local and global planners.</figcaption>
+      <!-- the paper's Fig. 1 built up in pipeline order, as the README's GIF (build/hero_anim.py, record_hero.py) -->
+      <video class="figure__anim" muted loop playsinline preload="none" data-autoplay width="1760" height="748" poster="static/video/intelx_overview_anim_poster.webp" aria-label="IntelX overview, animated. A robot in an unseen 2D environment observes with a 220 degree laser. Its local window is turned into a robot-frame occupancy image, a U-Net predicts a coverage heatmap, the field splits into ranked components and junction branches, and the local and global planners use them, falling back to frontier centroids when stuck.">
+        <source src="static/video/intelx_overview_anim.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>Overview of IntelX.</b> The simulation, the local coverage gain prediction module, and the local and global planners. <button type="button" class="linkbtn" data-full="static/img/fig1_overview.webp">Full Figure</button></figcaption>
     </figure>
 
     <h3 class="h3">Architecture</h3>
@@ -283,22 +287,41 @@
     </div>
   </div>
   <div class="wrap wrap--wide">
-    <div class="stepper" data-stepper aria-label="How one training pair is made">
-      <ol class="stepper__list">
-        <li><button type="button" data-src="static/img/dataset/a_source_map.webp"><b>Floor Plan</b><span>Standardized to 0.05 m per pixel and sealed watertight.</span></button></li>
-        <li><button type="button" data-src="static/img/dataset/b_simulator_scan.webp"><b>Laser Scan</b><span>A 2D simulator casts 662 beams over a 220° field of view, out to 10 m.</span></button></li>
-        <li><button type="button" data-src="static/img/dataset/f_spawn_points.webp"><b>Spawns</b><span>Shows start from spawns drawn by seeded rejection sampling.</span></button></li>
-        <li><button type="button" data-src="static/img/dataset/g_show_seasons.webp"><b>Show and Seasons</b><span>A show walks outward through 10 seasons, each origin 2.5–10 m from the last, under one persistent explored mask.</span></button></li>
-        <li><button type="button" data-src="static/img/dataset/h_season_goal_ring.webp"><b>Goal Ring</b><span>157 goals on a 2.5 m ring, each inside verified free space with line of sight from the origin.</span></button></li>
-        <li><button type="button" data-src="static/img/dataset/i_episode_traces.webp"><b>Episodes</b><span>Every goal is replayed from the frozen state, and the gain Δρ is recorded along its straight path.</span></button></li>
-        <li><button type="button" data-src="static/img/dataset/j1_pair_input.webp"><b>Input</b><span>The robot-frame occupancy image I<sub>t</sub>, 400 × 400 pixels over 20 × 20 m.</span></button></li>
-        <li><button type="button" data-src="static/img/dataset/j2_pair_target.webp" data-key="static/img/dataset/j3_colorbar.webp"><b>Target</b><span>The field H<sub>t</sub> of coverage gain, the supervision the U-Net regresses.</span></button></li>
-      </ol>
-      <figure class="stepper__view">
-        <div class="stepper__frame"><img alt="" width="685" height="685"></div>
-        <img class="stepper__key" alt="Color scale for coverage gain Δρ, from 0 to about 0.05" width="730" height="213" hidden>
-      </figure>
-    </div>
+    <ol class="story" aria-label="How one training pair is made">
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/dataset/a_source_map.webp"><img src="static/img/dataset/a_source_map.webp" width="685" height="685" loading="lazy" alt="Floor Plan. Standardized to 0.05 m per pixel and sealed watertight."></button>
+        <p class="story__cap"><b>Floor Plan</b>Standardized to 0.05 m per pixel and sealed watertight.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/dataset/b_simulator_scan.webp"><img src="static/img/dataset/b_simulator_scan.webp" width="685" height="685" loading="lazy" alt="Laser Scan. A 2D simulator casts 662 beams over a 220° field of view, out to 10 m."></button>
+        <p class="story__cap"><b>Laser Scan</b>A 2D simulator casts 662 beams over a 220° field of view, out to 10 m.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/dataset/f_spawn_points.webp"><img src="static/img/dataset/f_spawn_points.webp" width="685" height="685" loading="lazy" alt="Spawns. Shows start from spawns drawn by seeded rejection sampling."></button>
+        <p class="story__cap"><b>Spawns</b>Shows start from spawns drawn by seeded rejection sampling.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/dataset/g_show_seasons.webp"><img src="static/img/dataset/g_show_seasons.webp" width="690" height="532" loading="lazy" alt="Show and Seasons. A show walks outward through 10 seasons, each origin 2.5–10 m from the last, under one persistent explored mask."></button>
+        <p class="story__cap"><b>Show and Seasons</b>A show walks outward through 10 seasons, each origin 2.5–10 m from the last, under one persistent explored mask.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/dataset/h_season_goal_ring.webp"><img src="static/img/dataset/h_season_goal_ring.webp" width="685" height="685" loading="lazy" alt="Goal Ring. 157 goals on a 2.5 m ring, each inside verified free space with line of sight from the origin."></button>
+        <p class="story__cap"><b>Goal Ring</b>157 goals on a 2.5 m ring, each inside verified free space with line of sight from the origin.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/dataset/i_episode_traces.webp"><img src="static/img/dataset/i_episode_traces.webp" width="685" height="685" loading="lazy" alt="Episodes. Every goal is replayed from the frozen state, and the gain Δρ is recorded along its straight path."></button>
+        <p class="story__cap"><b>Episodes</b>Every goal is replayed from the frozen state, and the gain Δρ is recorded along its straight path.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/dataset/j1_pair_input.webp"><img src="static/img/dataset/j1_pair_input.webp" width="685" height="685" loading="lazy" alt="Input. The robot-frame occupancy image It, 400 × 400 pixels over 20 × 20 m."></button>
+        <p class="story__cap"><b>Input</b>The robot-frame occupancy image I<sub>t</sub>, 400 × 400 pixels over 20 × 20 m.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/dataset/j2_pair_target.webp"><img src="static/img/dataset/j2_pair_target.webp" width="685" height="685" loading="lazy" alt="Target. The field Ht of coverage gain, the supervision the U-Net regresses."></button>
+        <p class="story__cap"><b>Target</b>The field H<sub>t</sub> of coverage gain, the supervision the U-Net regresses.</p>
+      </li>
+    </ol>
+    <div class="story__keyrow"><img src="static/img/dataset/j3_colorbar.webp" width="730" height="213" loading="lazy" alt="Color scale for coverage gain Δρ of the Target panel, from 0 to about 0.05"></div>
   </div>
   <div class="wrap">
     <div class="alloc" id="alloc">
@@ -357,21 +380,40 @@
     </div>
   </div>
   <div class="wrap wrap--wide">
-    <div class="stepper" data-stepper aria-label="A junction from detection to departure">
-      <ol class="stepper__list">
-        <li><button type="button" data-src="static/img/global/s1_local_prediction.webp"><b>Local Field</b><span>The predictor's field around the robot.</span></button></li>
-        <li><button type="button" data-src="static/img/global/s2_components.webp"><b>Components</b><span>Three angular components survive the gates: a junction candidate.</span></button></li>
-        <li><button type="button" data-src="static/img/global/s3_virtual_poses.webp"><b>Virtual Poses</b><span>Ten virtual poses on a 0.5 m circle, plus the robot, are predicted as one batch with the laser off.</span></button></li>
-        <li><button type="button" data-src="static/img/global/s4_consensus_strip.webp" data-wide><b>Consensus</b><span>The junction registers only if at least 5 of the 11 poses see more than one component. Here all 11 agree.</span></button></li>
-        <li><button type="button" data-src="static/img/global/s5_node_branches.webp"><b>Node and Branches</b><span>The node sits at the mean of the agreeing poses; branch bearings within 30° merge into ranked branches.</span></button></li>
-        <li><button type="button" data-src="static/img/global/s6_active_branches.webp"><b>Frontiers Claim Branches</b><span>Each frontier is claimed by the branch that reaches it most cheaply, forming the active set.</span></button></li>
-        <li><button type="button" data-src="static/img/global/s7_locked_branch.webp"><b>Weakest First</b><span>Near the node the robot locks onto the weakest unvisited branch, and the lock holds until the branch is consumed.</span></button></li>
-        <li><button type="button" data-src="static/img/global/s8_final_trajectory.webp"><b>Pass Through</b><span>With every branch visited, the node is passed through and exploration moves on.</span></button></li>
-      </ol>
-      <figure class="stepper__view">
-        <div class="stepper__frame"><img alt="" width="685" height="685"></div>
-      </figure>
-    </div>
+    <ol class="story" aria-label="A junction from detection to departure">
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/global/s1_local_prediction.webp"><img src="static/img/global/s1_local_prediction.webp" width="685" height="685" loading="lazy" alt="Local Field. The predictor's field around the robot."></button>
+        <p class="story__cap"><b>Local Field</b>The predictor's field around the robot.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/global/s2_components.webp"><img src="static/img/global/s2_components.webp" width="685" height="685" loading="lazy" alt="Components. Three angular components survive the gates: a junction candidate."></button>
+        <p class="story__cap"><b>Components</b>Three angular components survive the gates: a junction candidate.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/global/s3_virtual_poses.webp"><img src="static/img/global/s3_virtual_poses.webp" width="813" height="802" loading="lazy" alt="Virtual Poses. Ten virtual poses on a 0.5 m circle, plus the robot, are predicted as one batch with the laser off."></button>
+        <p class="story__cap"><b>Virtual Poses</b>Ten virtual poses on a 0.5 m circle, plus the robot, are predicted as one batch with the laser off.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/global/s4_consensus_grid.webp"><img src="static/img/global/s4_consensus_grid.webp" width="654" height="494" loading="lazy" alt="Consensus. The junction registers only if at least 5 of the 11 poses see more than one component. Here all 11 agree."></button>
+        <p class="story__cap"><b>Consensus</b>The junction registers only if at least 5 of the 11 poses see more than one component. Here all 11 agree.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/global/s5_node_branches.webp"><img src="static/img/global/s5_node_branches.webp" width="684" height="685" loading="lazy" alt="Node and Branches. The node sits at the mean of the agreeing poses; branch bearings within 30° merge into ranked branches."></button>
+        <p class="story__cap"><b>Node and Branches</b>The node sits at the mean of the agreeing poses; branch bearings within 30° merge into ranked branches.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/global/s6_active_branches.webp"><img src="static/img/global/s6_active_branches.webp" width="690" height="632" loading="lazy" alt="Frontiers Claim Branches. Each frontier is claimed by the branch that reaches it most cheaply, forming the active set."></button>
+        <p class="story__cap"><b>Frontiers Claim Branches</b>Each frontier is claimed by the branch that reaches it most cheaply, forming the active set.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/global/s7_locked_branch.webp"><img src="static/img/global/s7_locked_branch.webp" width="632" height="685" loading="lazy" alt="Weakest First. Near the node the robot locks onto the weakest unvisited branch, and the lock holds until the branch is consumed."></button>
+        <p class="story__cap"><b>Weakest First</b>Near the node the robot locks onto the weakest unvisited branch, and the lock holds until the branch is consumed.</p>
+      </li>
+      <li class="story__step">
+        <button type="button" class="zoom story__frame" data-full="static/img/global/s8_final_trajectory.webp"><img src="static/img/global/s8_final_trajectory.webp" width="876" height="786" loading="lazy" alt="Pass Through. With every branch visited, the node is passed through and exploration moves on."></button>
+        <p class="story__cap"><b>Pass Through</b>With every branch visited, the node is passed through and exploration moves on.</p>
+      </li>
+    </ol>
   </div>
 
   <!-- ---------------------------- in action ---------------------------- -->
