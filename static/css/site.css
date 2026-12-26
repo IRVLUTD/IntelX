@@ -126,10 +126,17 @@ p { margin: 0 0 14px; }
   text-wrap: balance;
 }
 .hero__venue { margin: 0 0 26px; font-size: clamp(16px, 1.6vw, 18.5px); color: var(--accent); font-weight: 500; }
-.authors { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(26px, 4vw, 48px); margin: 0 0 14px; padding: 0; }
+/* every author gets a column of the same width, so the photos are evenly spaced */
+.authors { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 140px; justify-content: center; column-gap: clamp(10px, 2.5vw, 24px); margin: 0 0 14px; padding: 0; }
+.authors > li { display: flex; justify-content: center; min-width: 0; }
 .author { display: grid; justify-items: center; gap: 10px; }
 .author:hover { text-decoration: none; }
-.author__name { font-weight: 500; font-size: 17px; color: var(--link); }
+.author__name { font-weight: 500; font-size: 17px; color: var(--link); text-align: center; white-space: nowrap; }
+@media (max-width: 520px) {
+  .authors { grid-auto-columns: minmax(0, 1fr); column-gap: 8px; }
+  .author__name { font-size: 15px; }
+}
+@media (max-width: 380px) { .author__name { font-size: 14px; } }
 .author:hover .author__name { text-decoration: underline; text-underline-offset: 3px; }
 .avatar { position: relative; width: 76px; height: 76px; border-radius: 50%; overflow: hidden; background: linear-gradient(140deg, #ECE3FB, #FCEBDF); box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 4px var(--line), 0 6px 16px rgba(18, 21, 27, .08); transition: box-shadow .2s, transform .2s; }
 .author:hover .avatar { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 4px var(--accent), 0 8px 20px rgba(18, 21, 27, .12); transform: translateY(-2px); }
