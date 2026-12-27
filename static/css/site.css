@@ -207,10 +207,11 @@ p { margin: 0 0 14px; }
 /* -------------------------------------------------------------- sections */
 .section { padding-block: clamp(44px, 6vw, 72px); }
 .section--band { background: var(--band); }
+/* two white sections in a row share one gap, so a title sits as far below them as below a band's edge */
+.section:not(.section--band) + .section:not(.section--band) { padding-top: 0; }
 .h2 { position: relative; margin: 0 0 26px; padding-bottom: 18px; text-align: center; font: 500 clamp(30px, 4vw, 46px)/1.1 var(--f-display); font-variation-settings: "opsz" 72; letter-spacing: -.015em; text-wrap: balance; }
 .h2::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 56px; height: 4px; border-radius: 999px; background: var(--grad); transform: translateX(-50%); }
 .h3 { margin: 44px 0 14px; text-align: center; font: 600 clamp(21px, 2.2vw, 26px)/1.2 var(--f-display); letter-spacing: -.005em; }
-.h3:first-child { margin-top: 0; }
 .text { text-align: justify; hyphens: auto; color: var(--ink-2); }
 .text p:last-child { margin-bottom: 0; }
 .lede { max-width: 70ch; margin: 0 auto 34px; text-align: center; font-size: 18px; color: var(--ink-2); text-wrap: pretty; }
@@ -399,9 +400,7 @@ p { margin: 0 0 14px; }
 @media (max-width: 640px) { .race__ctl { grid-template-columns: auto 1fr auto; } .race__ctl .seg { grid-column: 1 / -1; justify-self: center; } }
 
 /* results tables */
-.tables { margin-top: 10px; }
 .tables__head { display: grid; justify-items: center; gap: 10px; }
-.tables__head--spaced { margin-top: 40px; }
 .seg--tabs button { padding: 7px 12px; font-family: var(--f-body); font-size: 13px; }
 
 /* ---------------------------------------------------- method video, ablations */
@@ -446,6 +445,7 @@ p { margin: 0 0 14px; }
 .bib__copy.is-done { color: var(--good); border-color: var(--good); }
 @media (max-width: 640px) { .bib pre { padding-top: 40px; } }
 .bib__soon { margin: 0 auto; max-width: 860px; text-align: center; color: var(--mute); }
+.ack { margin: 0 auto; max-width: 860px; text-align: center; color: var(--ink-2); text-wrap: pretty; }
 
 /* --------------------------------------------------------------- footer */
 .footer { padding-block: 36px 44px; border-top: 1px solid var(--line); }
