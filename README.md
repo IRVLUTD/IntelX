@@ -199,6 +199,11 @@ The documentation is at **[irvlutd.github.io/IntelX/docs](https://irvlutd.github
 The pages are the Markdown in [`docs/`](docs). To build the site locally,
 `pip install -r docs/requirements.txt`, then `mkdocs serve`.
 
+## Acknowledgment
+
+This work was supported in part by the National Science Foundation (NSF) under
+Grant No. 2520553, and the NVIDIA Academic Grant Program Award.
+
 ---
 
 <div align="center">

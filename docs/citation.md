@@ -17,6 +17,11 @@
 `CITATION.cff` in the repository cites the same paper, and GitHub's
 "Cite this repository" button reads it.
 
+## Acknowledgment
+
+This work was supported in part by the National Science Foundation (NSF) under
+Grant No. 2520553, and the NVIDIA Academic Grant Program Award.
+
 ## Licenses
 
 | Part | License |
