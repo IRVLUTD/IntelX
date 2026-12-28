@@ -17,8 +17,6 @@
 
 <sup>1</sup>The University of Texas at Dallas &nbsp;&nbsp; <sup>2</sup>Cornell University &nbsp;&nbsp; <sup>3</sup>University of Florida
 
-<br>
-
 <a href="https://arxiv.org/abs/2612.40651"><img src="docs/assets/buttons/arxiv.svg" height="30" alt="arXiv"></a>
 <a href="https://irvlutd.github.io/IntelX/"><img src="docs/assets/buttons/project-page.svg" height="30" alt="Project Page"></a>
 <a href="https://irvlutd.github.io/IntelX/#demo"><img src="docs/assets/buttons/live-demo.svg" height="30" alt="Live Demo"></a>
@@ -26,18 +24,12 @@
 <a href="https://utdallas.box.com/s/hunav4dvzn1iflmfqnkj4lv7prmea5kj"><img src="docs/assets/buttons/weights-maps.svg" height="30" alt="Weights &amp; Maps"></a>
 <a href="#citation"><img src="docs/assets/buttons/bibtex.svg" height="30" alt="BibTeX"></a>
 
-<br>
-<br>
-
 <a href="https://irvlutd.github.io/IntelX/docs/"><img alt="Docs" src="https://img.shields.io/badge/Docs-MkDocs-526CFE?style=flat-square&logo=materialformkdocs&logoColor=white"></a>
 <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white">
 <img alt="PyTorch 2.1+" src="https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white">
 <img alt="CUDA required" src="https://img.shields.io/badge/CUDA-Required-76B900?style=flat-square&logo=nvidia&logoColor=white">
 <a href="https://github.com/IRVLUTD/IntelX/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/IRVLUTD/IntelX/actions/workflows/tests.yml/badge.svg"></a>
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
-
-<br>
-<br>
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/intelx-overview.webp">
