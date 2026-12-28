@@ -36,7 +36,7 @@ sha256sum weights/checkpoint_best.pth      # macOS: shasum -a 256
 ## 3. Get the Maps
 
 Three maps ship with the repository, one of each kind. The
-[Box folder](https://utdallas.box.com/s/stgu95mdcf3p7tgp5z5a53pcxiuwrplu) holds
+[Box folder](https://utdallas.box.com/s/hunav4dvzn1iflmfqnkj4lv7prmea5kj) holds
 every test, out-of-distribution and real map; the contents of its `maps/`
 folder go in `data/maps/`. The 18 training maps and the coverage dataset (about
 1 TB) are not public yet; `collect_data` regenerates the dataset from the

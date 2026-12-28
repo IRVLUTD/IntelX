@@ -23,7 +23,7 @@
 <a href="https://irvlutd.github.io/IntelX/"><img src="docs/assets/buttons/project-page.svg" height="30" alt="Project Page"></a>
 <a href="https://irvlutd.github.io/IntelX/#demo"><img src="docs/assets/buttons/live-demo.svg" height="30" alt="Live Demo"></a>
 <a href="https://irvlutd.github.io/IntelX/#video"><img src="docs/assets/buttons/video.svg" height="30" alt="Video"></a>
-<a href="https://utdallas.box.com/s/stgu95mdcf3p7tgp5z5a53pcxiuwrplu"><img src="docs/assets/buttons/weights-maps.svg" height="30" alt="Weights &amp; Maps"></a>
+<a href="https://utdallas.box.com/s/hunav4dvzn1iflmfqnkj4lv7prmea5kj"><img src="docs/assets/buttons/weights-maps.svg" height="30" alt="Weights &amp; Maps"></a>
 <a href="#citation"><img src="docs/assets/buttons/bibtex.svg" height="30" alt="BibTeX"></a>
 
 <br>
@@ -150,7 +150,7 @@ python -m intelx.cli.run_sweep_all --selftest      # the benchmark's self-test, 
 ```
 
 Three maps ship with the repository, one of each kind. The
-[Box folder](https://utdallas.box.com/s/stgu95mdcf3p7tgp5z5a53pcxiuwrplu) holds
+[Box folder](https://utdallas.box.com/s/hunav4dvzn1iflmfqnkj4lv7prmea5kj) holds
 every test, out-of-distribution and real map; the contents of its `maps/`
 folder go in `data/maps/`. The 18 training maps and the coverage dataset (about
 1 TB) are not public yet; `collect_data` regenerates the dataset from the

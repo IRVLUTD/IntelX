@@ -6,7 +6,7 @@ write and training reads. They are separate roots because a coverage chunk is
 not a floor plan and the two are usually on different disks.
 
 The test, out-of-distribution and real maps are at
-[Maps](https://utdallas.box.com/s/stgu95mdcf3p7tgp5z5a53pcxiuwrplu), in its
+[Maps](https://utdallas.box.com/s/hunav4dvzn1iflmfqnkj4lv7prmea5kj), in its
 `maps/` folder. The 18 training maps and the coverage dataset (about 1 TB) are
 not public yet; `collect_data` regenerates the dataset from the training maps.
 Three of the maps are included, one of each kind.
